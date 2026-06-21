@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Seongsu — Home (mockup)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16161A; --sub:#7A7A82; --faint:#A7A7AE; --line:#ECE7E0;
+    --base:#FBF9F6; --card:#FFFFFF; --pink:#FF2E74; --pinkSoft:#FFE9F1;
+    --idol:#FF2E74; --drama:#7C5CFF; --mv:#0FB5A6; --variety:#E9871E;
+    /* accent flips ink -> pink when the K-lens is on. This is the hero transition. */
+    --accent:var(--ink); --chrome:var(--base);
+    --disp:'Space Grotesk', system-ui, sans-serif;
+    --body:'Hanken Grotesk','Noto Sans KR', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:#E9E5DF; font-family:var(--body); color:var(--ink);
+       display:flex; justify-content:center; align-items:flex-start; padding:24px 0; min-height:100vh}
+
+  /* ── phone frame ── */
+  .phone{width:390px; height:844px; background:var(--chrome); border-radius:42px;
+         position:relative; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.22);
+         display:flex; flex-direction:column; transition:background .25s ease}
+  .phone::after{content:''; position:absolute; top:10px; left:50%; transform:translateX(-50%);
+         width:120px; height:26px; background:#000; border-radius:16px; z-index:60}
+
+  /* ── header ── */
+  header{padding:42px 18px 8px; background:var(--chrome); transition:background .25s ease; z-index:20}
+  .titlerow{display:flex; align-items:center; justify-content:space-between}
+  .brand h1{font-family:var(--disp); font-weight:700; font-size:24px; margin:0; letter-spacing:-.5px}
+  .brand p{margin:1px 0 0; font-size:11px; color:var(--sub); letter-spacing:.3px; text-transform:uppercase}
+  /* map/list segmented control */
+  .seg{display:flex; background:#fff; border:1px solid var(--line); border-radius:999px; padding:3px}
+  .seg button{border:0; background:transparent; font-family:var(--body); font-weight:600;
+       font-size:12px; color:var(--sub); padding:6px 13px; border-radius:999px; cursor:pointer}
+  .seg button.on{background:var(--accent); color:#fff; transition:background .25s ease}
+
+  /* ── filter zone ── */
+  .filters{padding:12px 0 10px; background:var(--chrome); transition:background .25s ease; z-index:20}
+  .row{display:flex; gap:8px; overflow-x:auto; padding:0 18px; scrollbar-width:none}
+  .row::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto; border:1px solid var(--line); background:#fff; color:var(--ink);
+        font-family:var(--body); font-weight:600; font-size:13px; padding:8px 14px;
+        border-radius:999px; cursor:pointer; white-space:nowrap}
+  .chip.on{background:var(--accent); color:#fff; border-color:var(--accent); transition:background .25s ease,border-color .25s ease}
+
+  /* lens toggle — separate hierarchy, the special control */
+  .lenswrap{padding:12px 18px 2px}
+  .lens{display:flex; align-items:center; gap:10px; width:100%; cursor:pointer;
+        border:1.5px solid var(--line); background:#fff; border-radius:16px; padding:11px 14px;
+        transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+  .lens.on{background:var(--pink); border-color:var(--pink); box-shadow:0 8px 22px rgba(255,46,116,.28)}
+  .lens .spark{font-size:16px}
+  .lens .txt{flex:1; text-align:left}
+  .lens .txt b{display:block; font-family:var(--disp); font-weight:600; font-size:14px; transition:color .25s ease}
+  .lens .txt small{font-size:11px; color:var(--sub); transition:color .25s ease}
+  .lens.on .txt b, .lens.on .txt small{color:#fff}
+  .switch{width:44px; height:26px; border-radius:999px; background:#E4DFD8; position:relative; flex:0 0 auto; transition:background .25s ease}
+  .switch::after{content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%;
+        background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .25s ease}
+  .lens.on .switch{background:rgba(255,255,255,.45)}
+  .lens.on .switch::after{transform:translateX(18px)}
+
+  /* sub-chips: progressive disclosure, only when lens on */
+  .subwrap{max-height:0; opacity:0; overflow:hidden; transition:max-height .25s ease,opacity .25s ease,padding .25s ease; padding:0 18px}
+  .subwrap.show{max-height:60px; opacity:1; padding:10px 18px 2px}
+  .subrow{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none}
+  .subrow::-webkit-scrollbar{display:none}
+  .kchip{flex:0 0 auto; border:1.5px solid; background:#fff; font-family:var(--body); font-weight:600;
+         font-size:12px; padding:7px 12px; border-radius:999px; cursor:pointer; white-space:nowrap}
+
+  /* result counter */
+  .count{padding:12px 18px 6px; font-size:12px; color:var(--sub); font-weight:600;
+         display:flex; align-items:center; gap:6px}
+  .count b{color:var(--accent); transition:color .25s ease}
+
+  /* ── content area ── */
+  .content{flex:1; position:relative; overflow:hidden; background:var(--base)}
+
+  /* MAP */
+  #map{position:absolute; inset:0; background:
+        radial-gradient(circle at 30% 20%, #fff 0, var(--base) 60%);
+        overflow:hidden}
+  .streets{position:absolute; inset:0; opacity:.5}
+  .streets i{position:absolute; background:#EDE8E1}
+  .pin{position:absolute; transform:translate(-50%,-100%); cursor:pointer; z-index:2}
+  .pin .dot{width:30px; height:30px; border-radius:50% 50% 50% 2px; transform:rotate(45deg);
+        background:var(--ink); border:2.5px solid #fff; box-shadow:0 4px 10px rgba(0,0,0,.22);
+        display:flex; align-items:center; justify-content:center}
+  .pin .dot span{transform:rotate(-45deg); font-size:12px}
+  .pin.k .dot{width:34px; height:34px}
+  .pin.hide{display:none}
+  .pin.sel .dot{outline:3px solid rgba(255,46,116,.25); outline-offset:1px}
+
+  /* LIST */
+  #list{position:absolute; inset:0; overflow-y:auto; padding:14px 16px 28px; display:none}
+  .card{display:flex; gap:12px; background:var(--card); border:1px solid var(--line);
+        border-radius:18px; padding:12px; margin-bottom:12px; cursor:pointer}
+  .thumb{flex:0 0 84px; height:84px; border-radius:13px; display:flex; align-items:center;
+         justify-content:center; font-size:30px; color:#fff}
+  .card .info{flex:1; min-width:0}
+  .card .info h3{font-family:var(--disp); font-weight:600; font-size:16px; margin:1px 0 0; letter-spacing:-.2px}
+  .card .info .kr{font-size:11px; color:var(--faint); margin-top:1px}
+  .card .meta{font-size:12px; color:var(--sub); margin:5px 0 4px; font-weight:600}
+  .card .sig{font-size:12.5px; color:var(--ink); opacity:.85; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .badges{display:flex; gap:5px; margin-top:7px; flex-wrap:wrap}
+  .kbadge{font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; letter-spacing:.2px}
+
+  /* empty state */
+  .empty{position:absolute; inset:0; display:none; flex-direction:column; align-items:center;
+         justify-content:center; text-align:center; padding:40px; gap:14px}
+  .empty .big{font-size:34px}
+  .empty p{margin:0; color:var(--sub); font-size:14px; line-height:1.5}
+  .empty button{font-family:var(--body); font-weight:700; font-size:13px; color:#fff;
+         background:var(--pink); border:0; border-radius:999px; padding:11px 18px; cursor:pointer}
+
+  /* ── detail sheet ── */
+  .scrim{position:absolute; inset:0; background:rgba(22,22,26,.42); opacity:0; pointer-events:none;
+         transition:opacity .22s ease; z-index:40}
+  .scrim.show{opacity:1; pointer-events:auto}
+  .sheet{position:absolute; left:0; right:0; bottom:0; background:var(--card);
+         border-radius:26px 26px 0 0; transform:translateY(101%); transition:transform .26s cubic-bezier(.22,.61,.36,1);
+         z-index:50; max-height:86%; overflow-y:auto; padding-bottom:24px}
+  .sheet.show{transform:translateY(0)}
+  .grab{width:40px; height:5px; border-radius:9px; background:var(--line); margin:9px auto 2px}
+  .hero{height:182px; margin:6px 14px 0; border-radius:18px; display:flex; align-items:flex-end;
+        padding:14px; color:#fff; font-size:46px}
+  .sbody{padding:14px 18px 0}
+  .sbody .top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .sbody h2{font-family:var(--disp); font-weight:700; font-size:22px; margin:0; letter-spacing:-.4px}
+  .sbody .kr{font-size:12px; color:var(--faint); margin-top:2px}
+  .sbody .meta{font-size:13px; color:var(--sub); font-weight:600; margin-top:8px}
+  .save{flex:0 0 auto; width:44px; height:44px; border-radius:50%; border:1.5px solid var(--line);
+        background:#fff; font-size:19px; cursor:pointer; display:flex; align-items:center; justify-content:center}
+  .save.on{background:var(--pinkSoft); border-color:var(--pink)}
+  .blurb{font-size:14px; line-height:1.55; color:var(--ink); margin:14px 0 0}
+  .tip{display:flex; gap:8px; background:var(--base); border:1px solid var(--line); border-radius:14px;
+       padding:11px 12px; margin-top:14px; font-size:13px; line-height:1.5}
+  .tip b{color:var(--pink)}
+  .ktags{margin-top:16px; display:flex; flex-direction:column; gap:9px}
+  .ktag{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:14px; padding:10px 12px}
+  .ktag .badge{font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:999px; flex:0 0 auto}
+  .ktag .kinfo b{font-family:var(--disp); font-size:13.5px}
+  .ktag .kinfo small{display:block; color:var(--sub); font-size:12px; margin-top:2px; line-height:1.4}
+  .facts{margin-top:16px; border-top:1px solid var(--line); padding-top:14px; display:flex; flex-direction:column; gap:9px}
+  .fact{display:flex; gap:10px; font-size:13px; color:var(--ink)}
+  .fact .ic{width:18px; text-align:center; color:var(--faint)}
+  .naver{margin:18px 0 0; width:100%; padding:14px; border:0; border-radius:14px; background:var(--ink);
+         color:#fff; font-family:var(--body); font-weight:700; font-size:14px; cursor:pointer}
+</style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <header>
+    <div class="titlerow">
+      <div class="brand">
+        <h1>Seongsu</h1>
+        <p>Seoul · local eats</p>
+      </div>
+      <div class="seg">
+        <button id="segMap" class="on" onclick="setView('map')">Map</button>
+        <button id="segList" onclick="setView('list')">List</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="row" id="catRow"></div>
+  </div>
+
+  <div class="lenswrap">
+    <div class="lens" id="lens" onclick="toggleLens()">
+      <span class="spark">✨</span>
+      <span class="txt"><b>K-culture lens</b><small id="lensSub">See places tied to K-pop, dramas & more</small></span>
+      <span class="switch"></span>
+    </div>
+  </div>
+  <div class="subwrap" id="subwrap">
+    <div class="subrow" id="subRow"></div>
+  </div>
+
+  <div class="count">Showing <b id="cnt">0</b><span id="cntTail">places</span></div>
+
+  <div class="content">
+    <div id="map">
+      <div class="streets">
+        <i style="left:0;right:0;top:32%;height:14px"></i>
+        <i style="left:0;right:0;top:64%;height:10px"></i>
+        <i style="top:0;bottom:0;left:38%;width:13px"></i>
+        <i style="top:0;bottom:0;left:72%;width:9px"></i>
+      </div>
+    </div>
+    <div id="list"></div>
+    <div class="empty" id="empty">
+      <div class="big">🔍</div>
+      <p>No places match this filter.<br>Try turning the K-culture lens off to see all local eats.</p>
+      <button onclick="resetLens()">Turn off K-culture lens</button>
+    </div>
+  </div>
+</div>
+
+<!-- detail sheet -->
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+// ── design tokens (mirror CLAUDE.md §8) ──
+const K = {
+  idol:    {c:'#FF2E74', soft:'#FFE9F1', label:'Idol'},
+  drama:   {c:'#7C5CFF', soft:'#EEEAFF', label:'Drama'},
+  mv:      {c:'#0FB5A6', soft:'#E0F6F3', label:'MV'},
+  variety: {c:'#E9871E', soft:'#FCEEDC', label:'Variety'},
+};
+const CAT = {
+  cafe:{label:'Cafe', emoji:'☕', g:['#C7A98B','#A9835E']},
+  korean:{label:'Korean', emoji:'🍲', g:['#D98A6A','#B5563B']},
+  bbq:{label:'BBQ', emoji:'🥩', g:['#C76B6B','#9B3F3F']},
+  brunch:{label:'Brunch', emoji:'🍳', g:['#E0B65C','#C28A2E']},
+  dessert:{label:'Dessert', emoji:'🍰', g:['#E59CC0','#C76C9B']},
+};
+
+// ── sample data (places + place_k_tags shape) ──
+const PLACES = [
+  {id:1, name_en:'Daelim Changgo', name_kr:'대림창고', category:'cafe', lat:37.5447, lng:127.0557, price:'$$',
+   signature:'Hand-drip coffee & gallery cakes', blurb_en:'A former rice warehouse turned cavernous gallery-cafe — Seongsu’s most photographed industrial space.',
+   tip:'Go on a weekday morning to beat the photo crowds.', hours:'Daily 11:00–22:00',
+   address_en:'78 Seongsui-ro, Seongdong-gu', phone:'02-499-9669', dietary:['vegetarian'],
+   k:[{t:'idol', title:'NewJeans', line:'Filmed a behind-the-scenes vlog here.'},
+      {t:'drama', title:'Itaewon Class', line:'Appears in the cafe montage of ep.6.'}]},
+  {id:2, name_en:'Seongsu Galbi', name_kr:'성수갈비', category:'bbq', lat:37.5443, lng:127.0602, price:'$$$',
+   signature:'Charcoal-grilled marinated short rib', blurb_en:'A no-frills neighborhood BBQ joint where locals line up for the charcoal galbi.',
+   tip:'Ask for the doenjang-jjigae to share — not on the English menu.', hours:'Tue–Sun 16:00–23:00',
+   address_en:'12 Yeonmujang-gil, Seongdong-gu', phone:'02-461-0000', dietary:['spicy'], k:[]},
+  {id:3, name_en:'Onion Seongsu', name_kr:'어니언 성수', category:'cafe', lat:37.5446, lng:127.0512, price:'$$',
+   signature:'Pandoro & flat white', blurb_en:'Raw-concrete bakery-cafe inside an old factory — the pastry pile-up is a Seongsu rite of passage.',
+   tip:'Pandoro sells out by early afternoon.', hours:'Daily 08:00–22:00',
+   address_en:'8 Achasan-ro 9-gil, Seongdong-gu', phone:'070-7777-9748', dietary:['vegetarian'],
+   k:[{t:'mv', title:'IU — “Love wins all”', line:'Backdrop of the cafe scene.'}]},
+  {id:4, name_en:'Center Coffee', name_kr:'센터커피', category:'cafe', lat:37.5468, lng:127.0561, price:'$$',
+   signature:'Single-origin pour-over', blurb_en:'A quiet, serious coffee bar for people who came to taste, not to pose.',
+   tip:'Second floor has the calm seats.', hours:'Daily 09:00–21:00',
+   address_en:'32 Seongsui-ro 7-gil, Seongdong-gu', phone:'070-8868-2008', dietary:[], k:[]},
+  {id:5, name_en:'Mountain Brunch', name_kr:'마운틴', category:'brunch', lat:37.5419, lng:127.0548, price:'$$',
+   signature:'Ricotta pancakes', blurb_en:'Sunlit corner spot doing a tight all-day brunch menu the neighbourhood swears by.',
+   tip:'Window table fills first — come before 11.', hours:'Wed–Mon 10:00–21:00',
+   address_en:'20 Wangsimni-ro, Seongdong-gu', phone:'02-462-1212', dietary:['vegetarian'], k:[]},
+  {id:6, name_en:'Sweet Sungsu', name_kr:'스위트성수', category:'dessert', lat:37.5462, lng:127.0598, price:'$$',
+   signature:'Sea-salt cream croffle', blurb_en:'Tiny dessert window with a cult croffle and a perpetual queue of students.',
+   tip:'Cash discount for takeout.', hours:'Daily 12:00–21:00',
+   address_en:'5 Yeonmujang 5-ga-gil, Seongdong-gu', phone:'070-4144-7733', dietary:[],
+   k:[{t:'variety', title:'I Live Alone', line:'Featured in a Seongsu walking episode.'}]},
+  {id:7, name_en:'Daedo Sikdang', name_kr:'대도식당', category:'korean', lat:37.5432, lng:127.0521, price:'$$',
+   signature:'Kimchi-jjigae & grilled mackerel', blurb_en:'A 40-year-old white-rice-and-stew shop — the kind of lunch locals never post about.',
+   tip:'Lunch sets are cash-only before 2pm.', hours:'Mon–Sat 10:30–20:00',
+   address_en:'14 Ttukseom-ro 1-gil, Seongdong-gu', phone:'02-498-8892', dietary:['spicy'], k:[]},
+  {id:8, name_en:'Lowrise Coffee', name_kr:'로우라이즈', category:'cafe', lat:37.5409, lng:127.0589, price:'$',
+   signature:'Cold brew on tap', blurb_en:'Stripped-back standing bar for a fast, cheap, genuinely good cup.',
+   tip:'No seats — it’s a grab-and-go.', hours:'Mon–Fri 07:30–19:00',
+   address_en:'3 Seongsui-ro 14-gil, Seongdong-gu', phone:'—', dietary:[], k:[]},
+  {id:9, name_en:'Hani’s Table', name_kr:'하니식탁', category:'korean', lat:37.5471, lng:127.0535, price:'$$',
+   signature:'Bo-ssam set for two', blurb_en:'Modern hansik room plating old-school bo-ssam for a younger crowd.',
+   tip:'Reserve the back room for groups.', hours:'Daily 11:30–22:00',
+   address_en:'22 Achasan-ro, Seongdong-gu', phone:'02-465-7000', dietary:[],
+   k:[{t:'idol', title:'aespa', line:'Members spotted at a post-concert dinner.'}]},
+];
+
+// bounds for fake map projection (Seongsu)
+const B = {latMin:37.5400, latMax:37.5478, lngMin:127.0500, lngMax:127.0615};
+
+// ── state ──
+let state = { view:'map', cat:'all', lens:false, kTypes:new Set(), saved:new Set() };
+
+// ── build category chips ──
+const catRow = document.getElementById('catRow');
+[['all','All'],...Object.entries(CAT).map(([k,v])=>[k,v.label])].forEach(([k,label])=>{
+  const c=document.createElement('div'); c.className='chip'+(k==='all'?' on':''); c.textContent=label;
+  c.dataset.cat=k; c.onclick=()=>{ state.cat=k;
+    [...catRow.children].forEach(x=>x.classList.toggle('on', x.dataset.cat===k)); render(); };
+  catRow.appendChild(c);
+});
+
+// ── build K sub-chips ──
+const subRow = document.getElementById('subRow');
+Object.entries(K).forEach(([k,v])=>{
+  const c=document.createElement('div'); c.className='kchip'; c.textContent=v.label;
+  c.style.color=v.c; c.style.borderColor=v.c; c.dataset.k=k;
+  c.onclick=()=>{ state.kTypes.has(k)?state.kTypes.delete(k):state.kTypes.add(k);
+    c.classList.toggle('on'); c.style.background=c.classList.contains('on')?v.soft:'#fff'; render(); };
+  subRow.appendChild(c);
+});
+
+// ── view toggle ──
+function setView(v){ state.view=v;
+  document.getElementById('segMap').classList.toggle('on', v==='map');
+  document.getElementById('segList').classList.toggle('on', v==='list');
+  render(); }
+
+// ── lens toggle: the hero 0.25s chrome transition ──
+function toggleLens(){
+  state.lens=!state.lens;
+  document.documentElement.style.setProperty('--accent', state.lens?'var(--pink)':'var(--ink)');
+  document.documentElement.style.setProperty('--chrome', state.lens?'var(--pinkSoft)':'var(--base)');
+  document.getElementById('lens').classList.toggle('on', state.lens);
+  document.getElementById('subwrap').classList.toggle('show', state.lens);
+  document.getElementById('lensSub').textContent = state.lens
+    ? 'Showing only places with a K-culture tag' : 'See places tied to K-pop, dramas & more';
+  if(!state.lens){ state.kTypes.clear();
+    [...subRow.children].forEach(c=>{c.classList.remove('on'); c.style.background='#fff';}); }
+  render();
+}
+function resetLens(){ if(state.lens) toggleLens(); }
+
+// ── filtering: category AND lens ──
+function visible(){
+  return PLACES.filter(p=>{
+    if(state.cat!=='all' && p.category!==state.cat) return false;
+    if(state.lens){
+      if(p.k.length===0) return false;                       // lens = only tagged
+      if(state.kTypes.size && !p.k.some(t=>state.kTypes.has(t.t))) return false; // AND on chosen types
+    }
+    return true;
+  });
+}
+
+// ── render ──
+const mapEl=document.getElementById('map'), listEl=document.getElementById('list'), emptyEl=document.getElementById('empty');
+function render(){
+  const items=visible();
+  document.getElementById('cnt').textContent=items.length;
+  document.getElementById('cntTail').textContent=items.length===1?' place':' places';
+
+  mapEl.style.display = state.view==='map'?'block':'none';
+  listEl.style.display = state.view==='list'?'block':'none';
+  emptyEl.style.display = items.length===0?'flex':'none';
+
+  // map pins
+  mapEl.querySelectorAll('.pin').forEach(n=>n.remove());
+  if(state.view==='map'){
+    items.forEach(p=>{
+      const x=(p.lng-B.lngMin)/(B.lngMax-B.lngMin)*100;
+      const y=(B.latMax-p.lat)/(B.latMax-B.latMin)*100;
+      const pin=document.createElement('div');
+      const prim=p.k[0]?.t;
+      pin.className='pin'+(p.k.length?' k':'');
+      pin.style.left=x+'%'; pin.style.top=y+'%';
+      const col=prim?K[prim].c:'var(--ink)';
+      pin.innerHTML=`<div class="dot" style="background:${col}"><span>${p.k.length?'✦':CAT[p.category].emoji}</span></div>`;
+      pin.onclick=()=>openSheet(p.id);
+      mapEl.appendChild(pin);
+    });
+  }
+
+  // list cards
+  if(state.view==='list'){
+    listEl.innerHTML='';
+    items.forEach(p=>{
+      const c=CAT[p.category];
+      const badges=p.k.map(t=>`<span class="kbadge" style="background:${K[t.t].soft};color:${K[t.t].c}">✦ ${K[t.t].label}</span>`).join('');
+      const card=document.createElement('div'); card.className='card'; card.onclick=()=>openSheet(p.id);
+      card.innerHTML=`
+        <div class="thumb" style="background:linear-gradient(135deg,${c.g[0]},${c.g[1]})">${c.emoji}</div>
+        <div class="info">
+          <h3>${p.name_en}</h3><div class="kr">${p.name_kr}</div>
+          <div class="meta">${c.label} · ${p.price}</div>
+          <div class="sig">${p.signature}</div>
+          ${badges?`<div class="badges">${badges}</div>`:''}
+        </div>`;
+      listEl.appendChild(card);
+    });
+  }
+}
+
+// ── detail sheet ──
+const sheet=document.getElementById('sheet'), scrim=document.getElementById('scrim');
+function openSheet(id){
+  const p=PLACES.find(x=>x.id===id), c=CAT[p.category];
+  const saved=state.saved.has(id);
+  const kt=p.k.map(t=>`<div class="ktag"><span class="badge" style="background:${K[t.t].soft};color:${K[t.t].c}">${K[t.t].label}</span>
+        <div class="kinfo"><b>${t.title}</b><small>${t.line}</small></div></div>`).join('');
+  const diet=(p.dietary&&p.dietary.length)?' · '+p.dietary.map(d=>d[0].toUpperCase()+d.slice(1)).join(' · '):'';
+  sheet.innerHTML=`
+    <div class="grab"></div>
+    <div class="hero" style="background:linear-gradient(135deg,${c.g[0]},${c.g[1]})">${c.emoji}</div>
+    <div class="sbody">
+      <div class="top">
+        <div><h2>${p.name_en}</h2><div class="kr">${p.name_kr}</div>
+          <div class="meta">${c.label} · ${p.price}${diet}</div></div>
+        <button class="save${saved?' on':''}" onclick="toggleSave(${id},this)">${saved?'♥':'♡'}</button>
+      </div>
+      <p class="blurb"><b>Signature.</b> ${p.signature}. ${p.blurb_en}</p>
+      ${p.tip?`<div class="tip">💡 <span><b>Local tip — </b>${p.tip}</span></div>`:''}
+      ${kt?`<div class="ktags">${kt}</div>`:''}
+      <div class="facts">
+        <div class="fact"><span class="ic">🕑</span>${p.hours}</div>
+        <div class="fact"><span class="ic">📍</span>${p.address_en}</div>
+        <div class="fact"><span class="ic">📞</span>${p.phone}</div>
+      </div>
+      <button class="naver">Open in Naver Map</button>
+    </div>`;
+  scrim.classList.add('show'); sheet.classList.add('show');
+}
+function closeSheet(){ scrim.classList.remove('show'); sheet.classList.remove('show'); }
+function toggleSave(id,btn){ state.saved.has(id)?state.saved.delete(id):state.saved.add(id);
+  const on=state.saved.has(id); btn.classList.toggle('on',on); btn.textContent=on?'♥':'♡'; }
+
+render();
+</script>
+</body>
+</html>
